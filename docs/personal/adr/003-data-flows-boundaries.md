@@ -19,7 +19,7 @@ sequenceDiagram
   participant C as AI client
   O->>S: first launch — setup credential read from private dir (0600)
   S->>UI: one-time exchange → HttpOnly SameSite=Strict session
-  O->>UI: work (unlocked; OS account is trust anchor)
+  O->>UI: work (unlocked — OS account is trust anchor)
   C->>B: tool call (stdio)
   B->>S: request + scoped per-install credential
   S->>S: Context Firewall — grant, lock, scope, budget, audit
