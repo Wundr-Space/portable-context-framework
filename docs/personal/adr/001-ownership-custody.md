@@ -17,11 +17,11 @@ flowchart TB
     B[MCP bridge] -->|scoped credential| S
     S --> K["OS keychain: vault key"]
     S --> V[("Encrypted vault")]
-    C[Local AI client] --> B
+    C["Local AI client<br/>(e.g. Claude Desktop, Windsurf, Cursor)"] --> B
   end
   V -->|owner action| E["Encrypted export<br/>(age archive)"]
   E --> BK["Owner-chosen backup"]
-  C -->|"approved minimal disclosure only"| P["External AI provider<br/>(may retain disclosed text — outside PCF control)"]
+  C -->|"approved minimal disclosure only"| P["External AI provider<br/>(e.g. Anthropic, OpenAI —<br/>may retain disclosed text; outside PCF control)"]
   W["Wundr Space<br/>no runtime access · no keys · no escrow"]
 ```
 
@@ -30,6 +30,20 @@ flowchart TB
 
 ## Alternatives considered
 A hosted PostgreSQL service is convenient but grants operator access and creates dependency. Self-hosted server has similar functionality but an administrator can read data; later separate mode. A browser-only vault may limit MCP and recovery; not preferred for initial install.
+
+```mermaid
+flowchart LR
+  subgraph Rejected["Rejected custody modes — each breaks the charter"]
+    direction TB
+    H["Hosted managed DB<br/>(Wundr PostgreSQL service)"]
+    H -->|"host/operator admin can read plaintext;<br/>creates vendor dependency<br/>→ conflicts with Ownership"| HR["Rejected for Personal"]
+    SH["Self-hosted server"]
+    SH -->|"an administrator can still read data;<br/>same trust problem + more ops burden<br/>→ viable later as a separate mode"| SR["Deferred — separate review"]
+    BW["Browser-only vault"]
+    BW -->|"no stdio MCP bridge → weak agent support;<br/>fragile key custody/recovery<br/>→ cannot meet the v0.1 demo"| BR["Not preferred for v0.1"]
+  end
+  CH["Local-first single-owner install"] -->|"owner operates runtime + keys;<br/>no required account, sync or telemetry"| OK["Chosen"]
+```
 
 ## Consequences and residual risks
 User device availability and support burden increase. Unlocked owner OS and privileged administrators are trusted; Wundr code/update supply chain remains trusted. Optional opaque cloud backup, multi-device sync and replaceable storage are future separate approvals under ADR-010–012.
