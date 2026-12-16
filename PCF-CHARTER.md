@@ -16,6 +16,8 @@ Portability, interoperability, openness and transparency enable these principles
 
 Portability includes the ability to move across a person's trusted devices and change infrastructure without surrendering custody. Optional cloud synchronisation must preserve user-held decryption keys, provider-independent offline exit and explicit disclosure; storage and retrieval authority are separate. Device loss, recovery, metadata and previously retained copies have real limits that must be visible. No cloud-readable fallback may be introduced merely for convenience.
 
+Infrastructure ownership is a choice as well: optional owner-operated context nodes and distributed transport must preserve independent deployment, meaningful erasure and user-controlled keys. Decentralisation never overrides minimisation, retention and rights; immutable personal context history is not acceptable in the proposed Personal design.
+
 ## Governance
 
 All editions inherit these commitments. The charter sets product direction; the [design principles](docs/DESIGN-PRINCIPLES.md), approved ADRs and release criteria turn it into engineering controls. Gate 0 must explicitly approve the decisions; no draft is evidence of compliance. Changes that weaken protections require a recorded public rationale, review of risks and owner approval; convenience or deadlines are not exceptions. No licence change is implied by this charter.

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering, security and privacy reviewers to be named.  
-Gate 0 forward-design decision 10 of 13; approval does not authorise cloud/mobile implementation or live data processing.
+Gate 0 forward-design decision 10 of 15; approval does not authorise cloud/mobile implementation or live data processing.
 
 ## Context
 A single local Mac cannot provide continuity on a phone when the Mac is offline. Uploading an unlocked database to a managed service would undermine custody; copying a live SQLite database through drive-sync risks inconsistent files and stale data. The portable JSON archive is for deliberate exit/restore, not live replication.

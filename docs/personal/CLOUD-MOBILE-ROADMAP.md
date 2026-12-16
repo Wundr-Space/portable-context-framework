@@ -1,6 +1,6 @@
 # Cloud and mobile roadmap — local-first, not local-only
 
-**Proposed, 16 December 2026.** [Gate 0](GATE-0.md) approves design direction only. v0.1 remains offline and Mac-first; no cloud/mobile/remote implementation or provisioning in the seven-day timebox. Ownership, data protection and security take precedence over convenience and interoperability. [ADR-010–013](adr/README.md) define forward contracts.
+**Proposed, 16 December 2026.** [Gate 0](GATE-0.md) approves design direction only. v0.1 remains offline and Mac-first; no cloud/mobile/remote implementation or provisioning in the seven-day timebox. Ownership, data protection and security take precedence over convenience and interoperability. [ADR-010–015](adr/README.md) define forward contracts.
 
 ## Target architecture
 
@@ -46,17 +46,22 @@ The cloud provider may see account/connection/routing metadata, object sizes and
 | 3 — Mobile | Native iOS/Android capability spike, choose first platform based on feasibility and demand; paired local vault/secure key store, offline CRUD/search, sync status/conflicts/revoke, explicit OS share. Evaluate local app lock/background, data backups, app supply chain and UI accessibility | Gate C for mobile (new scope) |
 | 4 — Remote context | Validate real remote client support; opt-in owner-controlled endpoint/tunnel or minimal capsule, central Firewall and consent; unavailable/locked endpoint fails closed | Gate C for remote disclosure (new scope) |
 | 5 — Storage choice | Qualify BYOS and self-host adapters separately; provider migration, retirement/deletion and operational support | Gate C for each material change |
+| Optional infrastructure evaluation | Compare owner-controlled personal node (HoloPort or independent hardware) and opaque distributed provider/transport; assess Holochain independently, never use immutable network as the vault | Separate scoped synthetic discovery approval; Gate C for each actual deployment/transport |
+
+## Optional sovereign and distributed infrastructure
+ADR-014/015 propose a provider-independent personal node for owner-controlled remote access and separate optional opaque distributed storage/relay; HoloPort, Holo Hosting and Holochain are candidates, not a stack commitment. A decrypting personal node is an explicitly enrolled, reachable, unlocked and policy-authorised trusted endpoint; a third-party provider/relay must remain outside the decryption boundary. No shared immutable context, encrypted context envelopes, personal identifiers/hashes or semantic metadata in a DHT or source chain. Holo feasibility work is deferred pending separate approval; [discovery brief](HOLO-FEASIBILITY.md). No change to local MVP.
 
 ## Future Gate C — cloud/mobile/remote release (OPEN; not approved)
 
 Separate from local Gate 0/Gate R; explicitly scope approval to capability and version. Do not assume acceptance of one stage authorises another. Start future implementation only after explicit product-owner agreement on reviewed technical design, scope and resources. Use synthetic data until the applicable release gate is approved.
 
-- [ ] ADR-010–013 accepted as direction and revisited for actual protocol/suites, storage/provider and client platform choices; independent security/cryptography review, threat model, abuse tests and evidence.
+- [ ] ADR-010–015 accepted as direction and revisited for actual protocol/suites, storage/provider and client platform choices; independent security/cryptography review, threat model, abuse tests and evidence.
 - [ ] Actual metadata and content flows, supplier/roles/retention/deletion, transfers, lawful basis, rights, incident handling and updated DPIA reviewed, including recipient implications; no unresolved high risks.
 - [ ] Two independent trusted devices pass offline convergence, concurrent edits, conflict/denial, replay, rollback/fork detection with trusted checkpoint, deleted-record non-resurrection and simulated loss of provider/availability.
 - [ ] Device pairing/key distribution, lock, lost/revoked phone, rotation, recovery without provider access (independent archive) and without surviving device (recovery material with required state), malicious enrolment, stale membership, wrong key and tamper tested. No new disclosure if authority uncertain; visibility/limitations explained to owner.
 - [ ] Provider portability, encrypted artefacts/traffic/metadata capture, access controls, support/log hygiene, migration and tested retention/deletion with each supported provider.
 - [ ] Mobile-specific platform controls and accessibility, if in scope; real remote client compatibility, recipient preview and Context Firewall negative tests if remote in scope.
+- [ ] If sovereign/distributed mode is in scope: owner node hardware/OS/keystore/update/lock/recovery and host trust reviewed, independent deployment/exit tested, third-party operator access and metadata mapped; any decentralised adapter proves no durable personal context/metadata publication and passes actual lifecycle, abuse, availability and portability tests. Holo usage, licensing, suppliers and individual deployment capabilities assessed separately. See ADR-014/015 and discovery evidence.
 - [ ] All applicable local Gate R criteria retained and tested for the new mode; named product, engineering, security and privacy reviewers record results, residual risks and sign-off; no real-data release with unresolved critical/high security findings or high residual privacy risks.
 
 This is a proposed roadmap, not a delivery estimate or supplier commitment.

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 local baseline decision 2 of 13 (ADR-010–013 are future design contracts).
+Gate 0 local baseline decision 2 of 15 (ADR-010–015 are future design contracts).
 
 ## Context
 Local-first alone leaves stolen files, search indices, logs and backup leakage. Need a reviewable key lifecycle without provider escrow.

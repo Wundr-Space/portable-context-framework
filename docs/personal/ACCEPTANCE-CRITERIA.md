@@ -26,3 +26,6 @@ Design Gate 0 ([#15](https://github.com/Wundr-Space/portable-context-framework/i
 - [ ] D2/D3: stale update/restore cannot silently overwrite or revive deleted records; disputed state cannot be shared. Document future atomic mutation journal and tombstone handling; no distributed sync claims.
 - [ ] S2/S4: common typed policy and authenticated principal independent of local transport; no separate unauthorised data path. Document client and remote availability/retention limits.
 - [ ] D4/S3: no cloud SDK, account, pairing, sync transport, remote access or telemetry introduced by these seams. Future cloud/mobile/remote evidence belongs to [Gate C](CLOUD-MOBILE-ROADMAP.md), not local Gate R.
+
+## Sovereign infrastructure and networking guardrails (ADR-014/015)
+No extra implementation in v0.1. Confirm no Holo SDK/runtime/network access, provider lock-in, hardware/node requirement or immutable personal data journal added to the MVP; preserve local offline/key/export/policy contracts. Gate 0 checks only proposed trust/deletion boundary and synthetic future test plan. Future node/transport choices require separate approved [Holo discovery](HOLO-FEASIBILITY.md), actual evidence and Gate C, not local Gate R.

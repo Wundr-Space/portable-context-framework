@@ -18,7 +18,7 @@ Normative proposed requirements. MUST means a release-blocking requirement, not 
 
 ## Forward conformance for cloud, mobile and remote access
 
-The same principle IDs carry into future modes; these are proposed release requirements, not MVP features. See [ADR-010–013](personal/adr/README.md) and [Gate C](personal/CLOUD-MOBILE-ROADMAP.md).
+The same principle IDs carry into future modes; these are proposed release requirements, not MVP features. See [ADR-010–015](personal/adr/README.md) and [Gate C](personal/CLOUD-MOBILE-ROADMAP.md).
 
 | IDs | Additional evidence before future release |
 |---|---|
@@ -29,3 +29,6 @@ The same principle IDs carry into future modes; these are proposed release requi
 ## Conflict and exceptions
 
 Do not bypass controls to hit schedule, improve search recall or support a provider. Disable a feature that cannot meet them. Any proposed exception must identify affected IDs, risk, scope, expiry and remediation, and be approved by product owner and relevant security/privacy reviewer; no exception can override law, charter or block for unresolved high risk. Changes to custody, crypto, agents, providers, data categories or purpose reopen the relevant ADR and DPIA. Publish decisions, not private user data.
+
+## Additional forward conformance for sovereign and distributed infrastructure
+ADR-014/015 extend existing principle IDs, not the MVP. O1–O3: independently deployable owner node and exit, no mandatory hardware/operator/token or escrow. D1–D4: no personal context (including ciphertext), personal hashes/identifiers or linkable metadata in durable immutable history; actual peer/operator data flows, lifecycle and supplier/DPIA evidence. S1–S4: trusted endpoint/key/lock boundary, isolation and update provenance, independent policy/recipient authorisation and transparent availability/metadata risks. Reject a layer that cannot satisfy these requirements; [feasibility discovery](personal/HOLO-FEASIBILITY.md) remains separate.

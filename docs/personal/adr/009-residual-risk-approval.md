@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 local baseline decision 9 of 13 (ADR-010–013 are future design contracts).
+Gate 0 local baseline decision 9 of 15 (ADR-010–015 are future design contracts).
 
 ## Context
 A product owner should not confuse approval of design documents with proof of safety. Deadlines must not bypass gates.
@@ -18,7 +18,7 @@ Implicit approval by merge or a one-stage release gate is insufficient. Full pro
 Seven-day timebox starts after design gate; may extend for feasibility and reviewers. Reduce functionality instead of weakening controls. Proposed statuses remain Proposed until explicit owner acceptance.
 
 ## Verification and approval evidence
-Gate 0 register all thirteen approved (including forward-design decisions 010–013) with evidence and named reviewers; Gate R all mandatory acceptance tests with results, no open critical/high security findings or unresolved high privacy risks; product owner and security/privacy reviewer record approval. Future capability requires separate scoped implementation approval and Gate C before live use; no future capability is approved by the local Gate R.
+Gate 0 register all fifteen approved (including forward-design decisions 010–015) with evidence and named reviewers; Gate R all mandatory acceptance tests with results, no open critical/high security findings or unresolved high privacy risks; product owner and security/privacy reviewer record approval. Future capability requires separate scoped implementation approval and Gate C before live use; no future capability is approved by the local Gate R.
 
 ## Decision record
 - Owner: pending

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering, security and privacy reviewers to be named.  
-Gate 0 forward-design decision 12 of 13; approval does not authorise cloud/mobile implementation or live data processing.
+Gate 0 forward-design decision 12 of 15; approval does not authorise cloud/mobile implementation or live data processing.
 
 ## Context
 Portability must include moving infrastructure, not just model switching. Managed synchronisation could simplify mobile onboarding, but provider lock-in or a key-bearing Wundr service would contradict the charter.

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 local baseline decision 1 of 13 (ADR-010–013 are future design contracts).
+Gate 0 local baseline decision 1 of 15 (ADR-010–015 are future design contracts).
 
 ## Context
 The original local JSON/Git implementation and proposed hosted database both present custody risks. Who can process context, leave the service and recover it?

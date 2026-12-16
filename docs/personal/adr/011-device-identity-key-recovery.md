@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering, security and privacy reviewers to be named.  
-Gate 0 forward-design decision 11 of 13; approval does not authorise cloud/mobile implementation or live data processing.
+Gate 0 forward-design decision 11 of 15; approval does not authorise cloud/mobile implementation or live data processing.
 
 ## Context
 Cloud account authentication answers who may contact a sync service; it must not confer the power to decrypt a person's context. A phone needs secure onboarding independent of cloud operator access, demonstrable loss/recovery handling and revocation.

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering, security and privacy reviewers to be named.  
-Gate 0 forward-design decision 13 of 13; approval does not authorise cloud/mobile implementation or live data processing.
+Gate 0 forward-design decision 13 of 15; approval does not authorise cloud/mobile implementation or live data processing.
 
 ## Context
 A mobile PCF app with locally decryptable context does not automatically enable a cloud-hosted AI assistant to call it. E2EE storage cannot answer arbitrary plaintext search while all trusted devices are locked/offline. Remote access is a separate disclosure and availability problem from sync.

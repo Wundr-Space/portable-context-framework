@@ -23,7 +23,7 @@ Vault text, labels, sources, inferred claims, queries, index, revisions, grants,
 Attempt to spoof another agent, inject commands into import, query denied item by ID and broad query, replay revoked grant, open app from malicious web origin, restore obsolete backup, inspect artefacts for canary. Validate both cold/locked and unlocked state. Do not treat risk ratings as completed testing. Real data gate requires actual evidence and residual assessment; compromised endpoints and malicious providers remain external risks; no pilot on untrusted device. If high residual risk to rights and freedoms remains, do not process until remediated and any required prior consultation completed.
 
 ## Forward threat register — not part of local MVP residual-risk acceptance
-Assess these before any sync/mobile/remote implementation release; all start as high risks, no residual rating assumed until tested. See ADR-010–013 and [Gate C](CLOUD-MOBILE-ROADMAP.md). 
+Assess these before any sync/mobile/remote implementation release; all start as high risks, no residual rating assumed until tested. See ADR-010–015 and [Gate C](CLOUD-MOBILE-ROADMAP.md). 
 | Future threat | Required mitigation / evidence |
 |---|---|
 | Malicious/cloud-compromised provider, unauthorised account access | Independent client keys, encrypted/authenticated envelopes, opaque IDs, no content index, traffic/server canary and credential-reset tests; provider can still withhold data and observe metadata |
@@ -33,3 +33,13 @@ Assess these before any sync/mobile/remote implementation release; all start as 
 | Provider lock-in, metadata correlation and retention | Replaceable transport, verified exit/retirement, capability and supplier assessment, visible metadata policy; no guaranteed erasure outside control |
 | Remote MCP impersonation, confused deputy, tunnel/relay exposure, unattended decrypting node | Intended audience and principal binding, per-call Firewall, protected transport, audit and lock; actual client/provider tests and distinct endpoint/operator review |
 | Mobile malware/backup/screenshot/share leakage | Platform controls, trusted devices, lock, no plaintext OS backup or telemetry, explicit recipient and tested share/clipboard behaviour |
+
+## Additional forward threats — owner nodes / decentralised networking
+No residual rating or release approval assumed. See ADR-014/015 and [Holo feasibility](HOLO-FEASIBILITY.md).
+| Threat | Required mitigation / evidence |
+|---|---|
+| Home node theft, exposed admin interface, weak headless key storage or reboot unlock | Trusted device enrolment, physical and OS controls, protected key/storage, explicit lock/reboot denies, patch/provenance, authenticated ingress, verified recovery and exit |
+| Third-party hosting operator, shared container privilege or co-resident adversarial workload | Opaque provider only; do not co-host decrypting Personal node with untrusted workloads; inspect runtime/admin visibility, volumes, relay/logs and key separation |
+| Immutable personal ciphertext/hash/identifier or metadata publication, retained/forked history, apparent delete without erasure | Prohibit personal context and linkable metadata in durable source chain/DHT; verify stored data, transport and logs; reject adapter if lifecycle cannot be met |
+| Peer identity impersonation, membership mistaken for authorisation; signed false/sensitive claim | Bind independent PCF identities, reviewed authentication, unchanged Firewall and provenance/approval, stale/locked/uncertain state denied |
+| Node/peer offline, lost key, supply-chain or provider outage | Distinguish powered/connected/unlocked; local independent use, recovery/migration, fail closed remotely; compare verified versions and supplier/license risk |

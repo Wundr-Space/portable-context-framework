@@ -43,6 +43,8 @@ PCF Personal is the proposed first individual-facing implementation, prioritisin
 
 **Local-first, not local-only:** the proposed [cloud and mobile roadmap](docs/personal/CLOUD-MOBILE-ROADMAP.md) enables optional client-encrypted synchronisation across trusted devices with user-held keys and replaceable storage providers. Remote agent access remains a distinct, scoped disclosure through an owner-controlled Context Firewall. These are future capabilities, not part of the local MVP or implemented assurances.
 
+The proposed sovereign infrastructure direction also considers PCF personal nodes (e.g. owner-controlled HoloPort or other hardware), opaque distributed hosting and optional Holochain networking as independent choices. See [ADR-014/015](docs/personal/adr/README.md) and [Holo feasibility brief](docs/personal/HOLO-FEASIBILITY.md). No Holo dependency, immutable personal context history or product compatibility promise.
+
 ## 4.  Applications and Use Cases
 PCF unlocks possibilities across multiple domains by enabling fluid movement of user-generated context:
 
