@@ -1,5 +1,15 @@
 # Gate 0: design approval (blocking)
 Status: **OPEN — no sign-offs recorded**. Tracking issue [#15](https://github.com/Wundr-Space/portable-context-framework/issues/15). All sixteen ADRs are proposed (001–009 and 016 local MVP baseline; 010–015 forward-design contracts). Independent review evidence and amendment history: [review](review/GATE-0-RECOMMENDATION.md). Gate precedes Personal context engine/schema build, integrations and dashboard implementation; isolated synthetic P01 legacy hardening and throwaway compatibility/crypto spikes allowed. No real data, paid provisioning, remote deployment or public launch. Seven engineering day timebox starts only after Gate 0.
+
+## Gate structure
+```mermaid
+flowchart LR
+  G0["Gate 0 — design approval<br/>16 ADRs · named reviewers<br/>this issue"] --> IMP["P01–P09 implementation<br/>synthetic data only"]
+  IMP --> GR["Gate R — real-data release<br/>tested evidence · updated DPIA<br/>owner + security + privacy sign-off"]
+  GR --> PI["Local pilot"]
+  F["Future: sync · mobile · remote ·<br/>sovereign nodes · Holochain eval"] -.->|"direction approved here,<br/>not implementation"| G0
+  F --> GC["Gate C per capability<br/>separate scoped approval"]
+```
 | Check | ADR | Required design evidence | Review |
 |---|---|---|---|
 | 1. Ownership and custody | [ADR-001](adr/001-ownership-custody.md) | Custody map, offline demo feasibility, no provider dependency | Pending |

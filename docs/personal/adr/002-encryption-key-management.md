@@ -8,6 +8,21 @@ Gate 0 local baseline decision 2 of 15 (ADR-010–015 are future design contract
 ## Context
 Local-first alone leaves stolen files, search indices, logs and backup leakage. Need a reviewable key lifecycle without provider escrow.
 
+## Key and archive model
+```mermaid
+flowchart TB
+  subgraph Device["Owner-controlled device"]
+    KC["OS credential store<br/>(macOS Keychain via @napi-rs/keyring)"]
+    VK["Random 256-bit vault key<br/>raw-hex form, memory only while unlocked"]
+    DB[("SQLCipher vault<br/>db + WAL + index + temp")]
+    KC --> VK --> DB
+  end
+  RP["Owner-held recovery passphrase<br/>generated, independent offline custody"] --> AR["age-encrypted archive<br/>(age-encryption / typage)"]
+  DB -->|"explicit export"| AR
+  RP -->|"restore to clean profile"| VK
+  DB -.->|"never contains"| L["keys · plaintext exports · grants"]
+```
+
 ## Decision recommended
 **Choose encrypted local database with an independently held vault key.** Use a maintained SQLCipher-backed SQLite binding. Binding shortlist (verified by disposable synthetic spike on macOS/Node 22, 16 December 2026): `@journeyapps/sqlcipher` 6.0.0 (BSD-3-Clause; source-build only; macOS/Linux — Windows unsupported in v6) reports `cipher_version` = "4.14.0 community"; FTS5 and WAL-mode page encryption verified; plaintext canary absent from db/WAL files; wrong key fails closed (`SQLITE_NOTADB`). Alternative candidate: `better-sqlite3-multiple-ciphers` (MIT, synchronous API, SQLCipher-compatible mode). Excluded on licence: `@signalapp/sqlcipher` (AGPL-3.0-only). Keep the chosen binding and one alternative build-verified in CI.
 

@@ -8,6 +8,27 @@ Gate 0 local baseline decision 3 of 15 (ADR-010–015 are future design contract
 ## Context
 Remote assistants need context but opening an endpoint expands risks. Original plan assumed a remote MCP/API and OIDC.
 
+## Bootstrap and disclosure flow
+```mermaid
+sequenceDiagram
+  autonumber
+  participant O as Owner
+  participant UI as Browser UI
+  participant S as Local service (loopback)
+  participant B as MCP bridge
+  participant C as AI client
+  O->>S: first launch — setup credential read from private dir (0600)
+  S->>UI: one-time exchange → HttpOnly SameSite=Strict session
+  O->>UI: work (unlocked; OS account is trust anchor)
+  C->>B: tool call (stdio)
+  B->>S: request + scoped per-install credential
+  S->>S: Context Firewall — grant, lock, scope, budget, audit
+  S-->>B: minimised result or denial
+  B-->>C: response
+  O->>UI: lock
+  UI->>S: lock → close DB handles, deny owner+agent, invalidate sessions
+```
+
 ## Decision recommended
 **Choose local app + local context service + encrypted SQLite + local MCP stdio bridge.** Owner UI served from loopback with one-time local bootstrap, owner-session cookies, strict exact Host/Origin checks, CSRF, no permissive CORS; no privileged unauthenticated HTTP endpoints. Local MCP bridge receives individually provisioned high-entropy scoped credential via OS-protected config/credential store; never shared admin key, no token passthrough. Bind only loopback and do not expose DB. Use owner-mediated selective disclosure to actual client/provider; no automatic external extraction, sync or public endpoint. Reject cloud-only clients unless independently approved transport is available.
 
