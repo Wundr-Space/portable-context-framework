@@ -1,6 +1,8 @@
 # Personal threat model (draft)
 Date: 16 December 2026. Scope: single-owner local pilot, no public ingress, external model calls only through explicitly connected agents; no remote sync. Review with security engineer; all controls proposed. Classify likelihood/severity on L/M/H with residual risk after tested mitigation, not assumed.
 
+Narrative companions live in [security/thread-models/](security/thread-models/) — plain-language, diagrammed write-ups of specific trust boundaries with MITRE ATT&CK mappings (e.g. vault key custody). This register stays the standing catalogue; thread models tell the story of individual risks for a wider audience.
+
 ## Assets and boundaries
 Vault text, labels, sources, inferred claims, queries, index, revisions, grants, keys, backups, logs, exports and update/build chain. Owner interaction and local app cross a browser/OS boundary into a local service. Local agent process crosses a credential/Context Firewall boundary into that service. Approved disclosure crosses provider boundary and is no longer in PCF's control. Encrypted backup crosses physical storage boundary. Wundr source/releases are a software supply-chain trust, not a runtime custodian.
 
