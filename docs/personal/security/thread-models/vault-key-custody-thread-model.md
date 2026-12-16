@@ -1,3 +1,13 @@
+---
+model_id: vault-key-custody
+type: platform-wide
+status: design-stage
+severity_if_failed: High
+attck_techniques: [T1083, T1005, T1552.001, T1552.004, T1555.001, T1528, T1059, T1041, T1530]
+related_adrs: [ADR-001, ADR-002, ADR-003, ADR-008, ADR-016]
+related_issues: [15]
+---
+
 # Vault key custody thread model: people, risk and consequence
 
 **Type:** platform-wide (design-stage) — models the vault/key trust boundary as designed, not a discovered vulnerability.

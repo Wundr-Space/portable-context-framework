@@ -28,6 +28,8 @@ flowchart TB
 ## Decision recommended
 **Choose a local-first autonomous single-owner installation.** The owner operates the runtime and vault; no required Wundr login, licence check, vendor API, telemetry, sync or network. Provide self-contained setup, open schema and export. Reject operator-managed plaintext hosting for Personal. Do not claim property rights over third-party data.
 
+The full adversarial narrative for this boundary — including the MITRE ATT&CK mapping — is in [../security/thread-models/custody-boundary-thread-model.md](../security/thread-models/custody-boundary-thread-model.md).
+
 ## Alternatives considered
 A hosted PostgreSQL service is convenient but grants operator access and creates dependency. Self-hosted server has similar functionality but an administrator can read data; later separate mode. A browser-only vault may limit MCP and recovery; not preferred for initial install.
 
