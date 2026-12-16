@@ -1,0 +1,11 @@
+# Acceptance and release checklist
+- Clean clone builds with pinned dependencies; CI lint/typecheck/unit/integration/e2e; no tracked generated deps or real data.
+- Legacy tools retain behaviour for valid input; traversal, symlink escape, malformed input and oversized limits rejected; tests isolated.
+- Owner creates/edits/deletes item; stale revision returns 409; provenance preserved; expired items excluded.
+- Synthetic ChatGPT fixture with branches, null content, malformed nodes and duplicate import; correct active path; no automatic approval; no external calls without consent.
+- Two agents with disjoint grants; test direct ID, search, counts, proposals, restricted/expired/pending items, revoked token, wrong audience and cross-owner access; no leak.
+- Agent B proposes update, owner approves, A sees new revision; reject leaves approved item unchanged.
+- Export/reimport to fresh database preserves IDs, content, provenance and revisions; malformed/version conflict handled; no secrets exported.
+- Delete removes content and derived data; audit records only metadata; backup retention documented.
+- Browser e2e onboarding/import/review/search/grant/revoke/export; keyboard and mobile layout checks.
+- Demo two independent clients with synthetic dataset, record versions and setup, measured 20-query relevance benchmark; document limitations and failures. Owner signs off before real data.
