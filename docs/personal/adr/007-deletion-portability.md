@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 decision 7 of 9.
+Gate 0 local baseline decision 7 of 13 (ADR-010–013 are future design contracts).
 
 ## Context
 Context permanence and portability can conflict with deletion, especially copies, backup and indexes.
@@ -15,7 +15,7 @@ Context permanence and portability can conflict with deletion, especially copies
 Git-backed context retains history and secrets, reject. Retain all forever contradicts minimisation. Pure crypto-erasure of individual records in shared key DB is not assured; rely on logical removal and managed backup lifecycle, avoid exaggerated claims.
 
 ## Consequences and residual risks
-User-managed exports cannot be revoked. Restore may lose grants/require review, by design. Need deletion ledger and reliable clock; backups disabled until restore suppression tested. Retention periods are proposed and DPIA-reviewed.
+User-managed exports cannot be revoked. Restore may lose grants/require review, by design. Need deletion ledger and reliable clock; backups disabled until restore suppression tested. Retention periods are proposed and DPIA-reviewed. Future replicated deletion, offline devices and tombstone compaction require ADR-010 and Gate C; no change to local deletion baseline.
 
 ## Verification and approval evidence
 Round-trip using separate local profile with offline validation, malformed/version conflict tests, no secret grants, deletion of all derived data, expiry/disputed access tests and restore-old-snapshot suppression; document copy limits. ICO erasure guidance: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/

@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 decision 6 of 9.
+Gate 0 local baseline decision 6 of 13 (ADR-010–013 are future design contracts).
 
 ## Context
 AI-derived interpretations can be wrong, stale or harmful. Importance and sensitivity are independent; approval is not truth.

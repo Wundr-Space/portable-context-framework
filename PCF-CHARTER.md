@@ -12,6 +12,10 @@ Context belongs with the individual. PCF exists to preserve human agency as rela
 
 Portability, interoperability, openness and transparency enable these principles. Where capability conflicts with a foundational commitment, reduce capability first. Wundr Space will not sell context, monetise it through advertising or use it to train models; no hidden telemetry or privileged backdoor. Revenue may come from tooling, infrastructure and support. Disclosure to independent AI providers requires separate user decisions; PCF cannot promise their subsequent deletion or retention behaviour.
 
+## Local-first, not local-only
+
+Portability includes the ability to move across a person's trusted devices and change infrastructure without surrendering custody. Optional cloud synchronisation must preserve user-held decryption keys, provider-independent offline exit and explicit disclosure; storage and retrieval authority are separate. Device loss, recovery, metadata and previously retained copies have real limits that must be visible. No cloud-readable fallback may be introduced merely for convenience.
+
 ## Governance
 
 All editions inherit these commitments. The charter sets product direction; the [design principles](docs/DESIGN-PRINCIPLES.md), approved ADRs and release criteria turn it into engineering controls. Gate 0 must explicitly approve the decisions; no draft is evidence of compliance. Changes that weaken protections require a recorded public rationale, review of risks and owner approval; convenience or deadlines are not exceptions. No licence change is implied by this charter.

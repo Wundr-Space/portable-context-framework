@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 decision 8 of 9.
+Gate 0 local baseline decision 8 of 13 (ADR-010–013 are future design contracts).
 
 ## Context
 AI client identity is not a blanket right to all data. Purpose and downstream processing differ by recipient.
@@ -15,7 +15,7 @@ AI client identity is not a blanket right to all data. Purpose and downstream pr
 All-vault token, per-provider shared credential and model-side policy only are unacceptable. Per-call interactive consent increases friction; opt for time-limited user grant plus preview and explicit renewal; more granular approval later.
 
 ## Consequences and residual risks
-Grants cannot police what recipient does subsequently; provider may retain text. Short expiry/more friction accepted. Same-user malicious client may circumvent app if host compromised; disclose trusted host assumption.
+Grants cannot police what recipient does subsequently; provider may retain text. Short expiry/more friction accepted. ADR-013 requires the identical Firewall on future remote transports, including stale/offline-state denial; no remote implementation authorised. Same-user malicious client may circumvent app if host compromised; disclose trusted host assumption.
 
 ## Verification and approval evidence
 Test per-agent disjoint scopes, cross-ID/search/count, token expiry/revocation, lock, audit failure, output budgets, blocked sensitive sources and prompt-injected text; owner can inspect actual recipient and grant.

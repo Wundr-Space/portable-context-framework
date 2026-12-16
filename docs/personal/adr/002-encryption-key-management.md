@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 decision 2 of 9.
+Gate 0 local baseline decision 2 of 13 (ADR-010–013 are future design contracts).
 
 ## Context
 Local-first alone leaves stolen files, search indices, logs and backup leakage. Need a reviewable key lifecycle without provider escrow.
@@ -15,7 +15,7 @@ Local-first alone leaves stolen files, search indices, logs and backup leakage. 
 Plain SQLite with disk encryption alone is weaker for copied files. Application-field encryption adds complex searchable metadata/key rotation pitfalls. Remote KMS managed by Wundr undermines custody. Browser E2EE requires secure desktop bridge and operational complexity. SQLCipher feasibility not yet tested; if no vetted binding works, stop and revisit ADR rather than plaintext fallback.
 
 ## Consequences and residual risks
-Unattended remote access unavailable; lost key and recovery secret means data loss. Unlocked host compromise remains. Use strong recovery passphrase guidance, validate restore on new profile, document rotation/re-encryption and crash-safe backup. Check binding actually uses SQLCipher (cipher_version), not plain SQLite.
+Unattended remote access unavailable in v0.1; see ADR-011/013 for later custody and availability contracts; lost key and recovery secret means data loss. Unlocked host compromise remains. Use strong recovery passphrase guidance, validate restore on new profile, document rotation/re-encryption and crash-safe backup. Check binding actually uses SQLCipher (cipher_version), not plain SQLite.
 
 ## Verification and approval evidence
 Synthetic canary absent from db/WAL/temp/backups/logs; wrong key and tamper fail; lock denies; key unavailable to unprivileged process; recovery/tamper/rotation tests; macOS install and packaging evidence. Review OWASP cryptographic storage guidance: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html

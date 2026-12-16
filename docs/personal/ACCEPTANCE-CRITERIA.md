@@ -20,3 +20,9 @@ Design Gate 0 ([#15](https://github.com/Wundr-Space/portable-context-framework/i
 - [ ] Owner recovery, deletion/restore and exit drill tested; device trusted, encrypted disk and user held recovery confirmed.
 - [ ] Two independent compatible AI clients synthetic demo, including approval, revoked access and blocked canaries; record versions, actual recipients, limitations; 20 labelled queries target 80% top-5 recall.
 - [ ] Named product owner, security reviewer, privacy reviewer date and sign off actual processing; otherwise synthetic-only. No public/hosted deployment without separate review.
+
+## MVP forward-compatibility checks (not evidence of cloud security)
+- [ ] O1/O2/S1: domain storage contract, versioned stable identifiers and revision/delete/conflict outcomes exercised against local or in-memory synthetic repository; local DB key, export recovery and owner identity independent of any future provider. Offline run and export/restore unchanged.
+- [ ] D2/D3: stale update/restore cannot silently overwrite or revive deleted records; disputed state cannot be shared. Document future atomic mutation journal and tombstone handling; no distributed sync claims.
+- [ ] S2/S4: common typed policy and authenticated principal independent of local transport; no separate unauthorised data path. Document client and remote availability/retention limits.
+- [ ] D4/S3: no cloud SDK, account, pairing, sync transport, remote access or telemetry introduced by these seams. Future cloud/mobile/remote evidence belongs to [Gate C](CLOUD-MOBILE-ROADMAP.md), not local Gate R.

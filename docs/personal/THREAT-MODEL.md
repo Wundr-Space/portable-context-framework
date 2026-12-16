@@ -21,3 +21,15 @@ Vault text, labels, sources, inferred claims, queries, index, revisions, grants,
 
 ## Abuse cases and conditions
 Attempt to spoof another agent, inject commands into import, query denied item by ID and broad query, replay revoked grant, open app from malicious web origin, restore obsolete backup, inspect artefacts for canary. Validate both cold/locked and unlocked state. Do not treat risk ratings as completed testing. Real data gate requires actual evidence and residual assessment; compromised endpoints and malicious providers remain external risks; no pilot on untrusted device. If high residual risk to rights and freedoms remains, do not process until remediated and any required prior consultation completed.
+
+## Forward threat register — not part of local MVP residual-risk acceptance
+Assess these before any sync/mobile/remote implementation release; all start as high risks, no residual rating assumed until tested. See ADR-010–013 and [Gate C](CLOUD-MOBILE-ROADMAP.md). 
+| Future threat | Required mitigation / evidence |
+|---|---|
+| Malicious/cloud-compromised provider, unauthorised account access | Independent client keys, encrypted/authenticated envelopes, opaque IDs, no content index, traffic/server canary and credential-reset tests; provider can still withhold data and observe metadata |
+| Replay, rollback, equivocation, concurrent change or deleted-record resurrection | Authenticated causal history/checkpoints, stale/quarantine/denial, delete-wins; synthetic fork/rollback/concurrent/delete tests; fresh device without trusted state cannot prove freshness |
+| Phone loss, unauthorised pairing or recovery compromise | Device-bound key protection, authenticated enrolment, independent recovery, revocation/epoch rotation and compromised-device drill; offline copies remain |
+| Offline device stale grant/classification, conflict or expiry | Fail closed for agent release with uncertain authorisation; owner-only offline state, policy recheck after sync, test revocation/conflict race and stale restore |
+| Provider lock-in, metadata correlation and retention | Replaceable transport, verified exit/retirement, capability and supplier assessment, visible metadata policy; no guaranteed erasure outside control |
+| Remote MCP impersonation, confused deputy, tunnel/relay exposure, unattended decrypting node | Intended audience and principal binding, per-call Firewall, protected transport, audit and lock; actual client/provider tests and distinct endpoint/operator review |
+| Mobile malware/backup/screenshot/share leakage | Platform controls, trusted devices, lock, no plaintext OS backup or telemetry, explicit recipient and tested share/clipboard behaviour |

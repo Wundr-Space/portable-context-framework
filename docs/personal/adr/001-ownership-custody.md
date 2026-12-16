@@ -3,7 +3,7 @@
 **Status: Proposed — strong recommendation, not accepted**  
 Date: 16 December 2026  
 Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
-Gate 0 decision 1 of 9.
+Gate 0 local baseline decision 1 of 13 (ADR-010–013 are future design contracts).
 
 ## Context
 The original local JSON/Git implementation and proposed hosted database both present custody risks. Who can process context, leave the service and recover it?
@@ -15,7 +15,7 @@ The original local JSON/Git implementation and proposed hosted database both pre
 A hosted PostgreSQL service is convenient but grants operator access and creates dependency. Self-hosted server has similar functionality but an administrator can read data; later separate mode. A browser-only vault may limit MCP and recovery; not preferred for initial install.
 
 ## Consequences and residual risks
-User device availability and support burden increase. Unlocked owner OS and privileged administrators are trusted; Wundr code/update supply chain remains trusted. Optional opaque cloud backup is a future separate approval.
+User device availability and support burden increase. Unlocked owner OS and privileged administrators are trusted; Wundr code/update supply chain remains trusted. Optional opaque cloud backup, multi-device sync and replaceable storage are future separate approvals under ADR-010–012.
 
 ## Verification and approval evidence
 Offline create/search/export/restore with network blocked; show custody and key locations; inspect default outbound network traffic; no real context in repository. Product owner and security reviewer approve boundaries.

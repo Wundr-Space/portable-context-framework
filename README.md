@@ -41,6 +41,8 @@ By addressing context fragmentation, PCF aligns technological progress with ethi
 
 PCF Personal is the proposed first individual-facing implementation, prioritising local-first custody, user-held keys, reviewed context and selective disclosure. See the [MVP brief](docs/personal/MVP-BRIEF.md), [architecture](docs/personal/ARCHITECTURE.md) and [Gate 0 ADRs](docs/personal/adr/README.md). The design gate is open pending review; the framework does not yet implement these guarantees.
 
+**Local-first, not local-only:** the proposed [cloud and mobile roadmap](docs/personal/CLOUD-MOBILE-ROADMAP.md) enables optional client-encrypted synchronisation across trusted devices with user-held keys and replaceable storage providers. Remote agent access remains a distinct, scoped disclosure through an owner-controlled Context Firewall. These are future capabilities, not part of the local MVP or implemented assurances.
+
 ## 4.  Applications and Use Cases
 PCF unlocks possibilities across multiple domains by enabling fluid movement of user-generated context:
 

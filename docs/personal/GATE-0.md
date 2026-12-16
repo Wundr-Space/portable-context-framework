@@ -1,5 +1,5 @@
 # Gate 0: design approval (blocking)
-Status: **OPEN — no sign-offs recorded**. Tracking issue [#15](https://github.com/Wundr-Space/portable-context-framework/issues/15). All nine ADRs are proposed. Gate precedes Personal context engine/schema build, integrations and dashboard implementation; isolated synthetic P01 legacy hardening and throwaway compatibility/crypto spikes allowed. No real data, paid provisioning, remote deployment or public launch. Seven engineering day timebox starts only after Gate 0.
+Status: **OPEN — no sign-offs recorded**. Tracking issue [#15](https://github.com/Wundr-Space/portable-context-framework/issues/15). All thirteen ADRs are proposed (001–009 local MVP baseline; 010–013 forward-design contracts). Gate precedes Personal context engine/schema build, integrations and dashboard implementation; isolated synthetic P01 legacy hardening and throwaway compatibility/crypto spikes allowed. No real data, paid provisioning, remote deployment or public launch. Seven engineering day timebox starts only after Gate 0.
 | Check | ADR | Required design evidence | Review |
 |---|---|---|---|
 | 1. Ownership and custody | [ADR-001](adr/001-ownership-custody.md) | Custody map, offline demo feasibility, no provider dependency | Pending |
@@ -11,6 +11,10 @@ Status: **OPEN — no sign-offs recorded**. Tracking issue [#15](https://github.
 | 7. Data lifecycle, erasure and portability | [ADR-007](adr/007-deletion-portability.md) | Retention and export/restore contract; backup deletion strategy | Pending |
 | 8. Agent access and Context Firewall | [ADR-008](adr/008-agent-disclosure.md) | Policy matrix, recipient limits and credential design | Pending |
 | 9. Residual risk acceptance and change control | [ADR-009](adr/009-residual-risk-approval.md) | Named reviewers and risk/approval register | Pending |
+| 10. Encrypted multi-device sync | [ADR-010](adr/010-encrypted-multi-device-sync.md) | Review logical mutation/revision, conflict and delete contract; no sync build | Pending |
+| 11. Device identity and recovery | [ADR-011](adr/011-device-identity-key-recovery.md) | Key custody and separation, trusted enrolment/recovery direction | Pending |
+| 12. Storage provider abstraction | [ADR-012](adr/012-storage-provider-abstraction.md) | Opaque transport boundary, portability and provider capability criteria | Pending |
+| 13. Remote MCP and selective disclosure | [ADR-013](adr/013-remote-mcp-selective-disclosure.md) | Transport-independent policy, recipient and availability/fail-closed model | Pending |
 ## Gate exit
 - [ ] Product owner accepts/rejects each ADR explicitly, with dated rationale; any rejection requires revised coherent design.
 - [ ] Engineering verifies feasibility on macOS/target host with synthetic data; security/privacy reviewers review evidence and risks.
@@ -20,3 +24,6 @@ Status: **OPEN — no sign-offs recorded**. Tracking issue [#15](https://github.
 - [ ] Product owner marks Gate 0 accepted in issue and repo after reviewers sign; only then P02–P09 implementation starts.
 
 Gate R (real data) is separate: tested security, privacy, data lifecycle and provider-specific disclosures; DPIA updated and approved as applicable, no unresolved critical/high security findings or high residual privacy risks, owner plus reviewers sign [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md). Synthetic demonstration may follow P08 preparation and contributes final evidence to Gate R; real data only after Gate R. Stop and reopen gate if custody, crypto, data scope, recipients or purposes change.
+
+## Forward design scope
+ADR-010–013 approve direction and small local architecture seams only; engineering reviews their design evidence and planned synthetic local tests at Gate 0. No cloud provisioning, native mobile build, sync implementation, remote endpoint or pairing required for the MVP. Actual future implementation requires new scoped approval and [Gate C](CLOUD-MOBILE-ROADMAP.md) before any real-data use; Gate C retains relevant Gate R controls.
