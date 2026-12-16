@@ -18,7 +18,7 @@ Implicit approval by merge or a one-stage release gate is insufficient. Full pro
 Seven-day timebox starts after design gate; may extend for feasibility and reviewers. Reduce functionality instead of weakening controls. Proposed statuses remain Proposed until explicit owner acceptance.
 
 ## Verification and approval evidence
-Gate 0 register all fifteen approved (including forward-design decisions 010–015) with evidence and named reviewers; Gate R all mandatory acceptance tests with results, no open critical/high security findings or unresolved high privacy risks; product owner and security/privacy reviewer record approval. Future capability requires separate scoped implementation approval and Gate C before live use; no future capability is approved by the local Gate R.
+Gate 0 register all sixteen ADRs approved (local baseline 001–009 and 016; forward-design decisions 010–015) with evidence and named reviewers; at least one security or privacy reviewer must be independent of the delivery work, with names recorded on the gate issue before Gate 0 can close. Gate R all mandatory acceptance tests with results, no open critical/high security findings or unresolved high privacy risks; product owner and security/privacy reviewer record approval. Future capability requires separate scoped implementation approval and Gate C before live use; no future capability is approved by the local Gate R.
 
 ## Decision record
 - Owner: pending

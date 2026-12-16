@@ -56,6 +56,26 @@ The threat model and DPIA are competently drafted and correctly cautious (househ
 4. Choose timebox option A/B/C and amend #15/MVP-BRIEF wording accordingly.
 5. Owner accepts/rejects each ADR individually with dated rationale; only then does the clock start on P02.
 
+## Amendment status (applied in this review PR)
+
+Conditions converted into document amendments (ready for owner acceptance wording):
+
+- ADR-001: custody map extended — shared-host boundary, supply-chain trust, single-owner OS account assumption.
+- ADR-002: binding shortlist + spike evidence recorded; raw-hex key form; `cipher_version` assertion; Node ≥24; `@napi-rs/keyring` named; AGPL exclusion (`@signalapp/sqlcipher`); JS memory limit stated.
+- ADR-003: bootstrap/session mechanism specified; form-factor decision delegated to ADR-016; shared-host boundary disclosed; lock semantics defined; demo-client criteria named.
+- ADR-004: threat register extended — update channel, shared-host users, misclassification, screen-capture exclusion (see THREAT-MODEL).
+- ADR-005: named privacy reviewer required; household-vs-controller determination made a Gate R item.
+- ADR-006: `flags` field pinned in CONTEXT-SCHEMA; misclassification risk rated; enum versioning policy added.
+- ADR-007: tombstone fields specified; managed-backup actor defined; VACUUM/secure-delete verification required.
+- ADR-008: credential≠app-identity residual, audit-failure degraded mode, audit ID retention recorded.
+- ADR-009: independent-reviewer requirement added; gate now registers 16 ADRs.
+- ADR-010: seam scope pinned; conflict-policy decision point named for Gate C; schema v1 sufficiency confirmed.
+- ADR-011: recovery-material format compatibility note added.
+- ADR-013: delivery-channel open question recorded; spec revision pinned (2026-07-28; watch DCR→CIMD).
+- ADR-015: CAL review required before any incorporation; version pinning and isolated-network discovery required.
+- ADR-016: created (source-built v0.1, no auto-update, signed manual distribution, packaged-shell evaluation before Gate R).
+- Supporting: CONTEXT-SCHEMA (flags, tombstone, enum policy), THREAT-MODEL (4 rows), DPIA (risk row + determination item), ACCEPTANCE-CRITERIA (S2/S3 rows, Gate R item), ARCHITECTURE (verified stack + bootstrap), UX (single-owner setup note), MVP-BRIEF (timebox options), DEVIN-HANDOFF, adr/README, GATE-0 register.
+
 ## Closing statement
 
 PCF Personal can be built in a way that remains faithful to its foundational commitments — the design reviewed here already encodes them as engineering controls rather than aspirations, and the riskiest technical assumption (SQLCipher under Node on macOS) has been demonstrated working. What it cannot do is be built well in seven days by one person. Approve the architecture conditionally, fix the estimate honestly, and hold the gates as designed.

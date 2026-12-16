@@ -18,6 +18,10 @@ Vault text, labels, sources, inferred claims, queries, index, revisions, grants,
 | Malicious dependency/update | H | lockfiles, dependency and secret scan, SBOM, review release provenance, no auto-install arbitrary packages | M |
 | Key loss, corrupted vault, data destruction | H | authenticated encryption, backup recovery drill, no escrow, integrity checks, error recovery | M |
 | Profiling, incorrect or third-party inference | H | avoid sensitive inference, approval/review, provenance, minimisation, deletion | M |
+| Build/update channel compromised (supply chain) | H | no auto-update (ADR-016), signed tags/checksums, SBOM, lockfile verify, dep/secret scan | M |
+| Non-owner OS user on a shared host reaches loopback service | H | session credential, exact Host/Origin, CSRF, rate limits; v0.1 restricted to single-owner machines | M |
+| Owner misclassification leaves sensitive content share-eligible | H | default-closed lifecycle, flags field, conservative warnings, no bulk approve, review inbox | M |
+| OS-level screen capture / screen sharing of vault UI | M | out of scope for v0.1; disclose limit in UX; no mitigation claim | M |
 
 ## Abuse cases and conditions
 Attempt to spoof another agent, inject commands into import, query denied item by ID and broad query, replay revoked grant, open app from malicious web origin, restore obsolete backup, inspect artefacts for canary. Validate both cold/locked and unlocked state. Do not treat risk ratings as completed testing. Real data gate requires actual evidence and residual assessment; compromised endpoints and malicious providers remain external risks; no pilot on untrusted device. If high residual risk to rights and freedoms remains, do not process until remediated and any required prior consultation completed.

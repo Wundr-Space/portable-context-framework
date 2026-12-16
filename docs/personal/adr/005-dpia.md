@@ -15,10 +15,10 @@ Personal history may reveal sensitive or inaccurate information, including third
 Screening-only would be inadequate for anticipated sensitivity; blanket consent inappropriate; cloud analysis risks disproportionate transfer. A fuller external beta assessment is deferred, not waived.
 
 ## Consequences and residual risks
-Requires privacy reviewer and actual mode/provider terms; third-party data cannot be assumed covered by user's approval. DPIA may require feature exclusion. Review with ICO guidance and consult regulator before processing where legally required for unresolved high risk.
+Requires privacy reviewer and actual mode/provider terms; third-party data cannot be assumed covered by user's approval. DPIA may require feature exclusion. Review with ICO guidance and consult regulator before processing where legally required for unresolved high risk. A named privacy reviewer is required before Gate 0 can close; where the organisation cannot staff an independent privacy reviewer, use a proportionate external review.
 
 ## Verification and approval evidence
-Review documented purpose/necessity, categories/flows, role map, lawful basis actions, risks, consultation and retention; designated privacy reviewer signs design or blocks; prior to real data resolve legal/operational gaps, complete assessment with evidence. See DATA-PROTECTION-IMPACT-ASSESSMENT.md and linked ICO sources.
+Review documented purpose/necessity, categories/flows, role map, lawful basis actions, risks, consultation and retention; designated privacy reviewer signs design or blocks; prior to real data resolve legal/operational gaps, complete assessment with evidence, and record the household-exemption vs controller-role determination with rationale. See DATA-PROTECTION-IMPACT-ASSESSMENT.md and linked ICO sources.
 
 ## Decision record
 - Owner: pending

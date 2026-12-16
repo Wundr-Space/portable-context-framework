@@ -17,8 +17,10 @@ A hosted PostgreSQL service is convenient but grants operator access and creates
 ## Consequences and residual risks
 User device availability and support burden increase. Unlocked owner OS and privileged administrators are trusted; Wundr code/update supply chain remains trusted. Optional opaque cloud backup, multi-device sync and replaceable storage are future separate approvals under ADR-010–012.
 
+The custody map must also include: (a) the loopback service boundary is shared per-host — other local OS users can reach the port and are excluded by credential, not by OS isolation; v0.1 assumes a single-owner OS account on a personally controlled Mac and is not for use on multi-user machines; (b) the build/distribution/update supply chain is a trusted component governed by [ADR-016](016-runtime-packaging-update.md); (c) keychain trust granularity differs between signed application bundles and unsigned Node processes (see ADR-002/016).
+
 ## Verification and approval evidence
-Offline create/search/export/restore with network blocked; show custody and key locations; inspect default outbound network traffic; no real context in repository. Product owner and security reviewer approve boundaries.
+Offline create/search/export/restore with network blocked; show custody and key locations; inspect default outbound network traffic; no real context in repository. Custody map covers shared-host and supply-chain trust explicitly. Product owner and security reviewer approve boundaries.
 
 ## Decision record
 - Owner: pending
