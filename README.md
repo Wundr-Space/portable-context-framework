@@ -2,6 +2,10 @@
 
 As artificial intelligence systems become central to digital interactions, the fragmented nature of conversational context creates barriers to privacy, portability and continuity.  The Portable Context Framework (PCF) is proposed by [Wundr Space](https://www.wundr.space/) and aims to address this challenge by enabling user-owned, secure, and portable digital context.  Built on open standards and privacy-first principles, PCF allows context — the dynamic, relational data that emerges as a by-product of extended interactions or conversations with LLM-powered systems — to seamlessly travel with users across platforms and systems.  
 
+## Foundational commitments (proposed charter)
+
+PCF places **ownership, data protection and security** above feature breadth or vendor convenience. Portability and openness serve those commitments. See the [PCF Charter](PCF-CHARTER.md) and [Design Principles](docs/DESIGN-PRINCIPLES.md). This is a proposed design, not a guarantee of implemented security or compliance. The existing Developer Edition remains a prototype; do not store sensitive personal data in it.
+
 ## 1. Problem Statement: The Challenge of Context Fragmentation
 
 Context — the dynamic, relational data that emerges as a byproduct of extended interactions or conversations with LLM-powered systems — has become critical for delivering personalized and meaningful digital experiences. However, this valuable data is often locked within proprietary platforms, leading to significant challenges:
@@ -35,7 +39,7 @@ By addressing context fragmentation, PCF aligns technological progress with ethi
 
 ## 3.  Framework Design
 
-< Working on It >
+PCF Personal is the proposed first individual-facing implementation, prioritising local-first custody, user-held keys, reviewed context and selective disclosure. See the [MVP brief](docs/personal/MVP-BRIEF.md), [architecture](docs/personal/ARCHITECTURE.md) and [Gate 0 ADRs](docs/personal/adr/README.md). The design gate is open pending review; the framework does not yet implement these guarantees.
 
 ## 4.  Applications and Use Cases
 PCF unlocks possibilities across multiple domains by enabling fluid movement of user-generated context:
@@ -67,7 +71,7 @@ If you'd like to express an interest in any of the above, please submit your det
 
 ![image](https://github.com/user-attachments/assets/8f816432-ebb0-4d1c-9edc-9ca568ac1966)
 
-Data will be handled by [Wundr Space](https://www.wundr.space/): a registered company in England & Wales under 15698755 with offices at: 1 Cedar Office Park, Cobham Road, Wimborne, United Kingdom, BH21 7SB.  Wundr Space's privacy policy can be found [here](https://74194b3d-a7b7-4f6c-88a9-fc9098069ccd.usrfiles.com/ugd/74194b_0e531376b35e4bc78e845cf3037e7982.pdf). 
+Expression-of-interest form information will be handled by [Wundr Space](https://www.wundr.space/): a registered company in England & Wales under 15698755 with offices at: 1 Cedar Office Park, Cobham Road, Wimborne, United Kingdom, BH21 7SB.  Wundr Space's privacy policy can be found [here](https://74194b3d-a7b7-4f6c-88a9-fc9098069ccd.usrfiles.com/ugd/74194b_0e531376b35e4bc78e845cf3037e7982.pdf). 
 
 ## 6. Contact and Resources
 

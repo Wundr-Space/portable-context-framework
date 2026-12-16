@@ -1,0 +1,28 @@
+# ADR-008: Agent access and Context Firewall
+
+**Status: Proposed — strong recommendation, not accepted**  
+Date: 16 December 2026  
+Decision owner: PCF product owner; engineering and relevant security/privacy reviewers to be named.  
+Gate 0 decision 8 of 9.
+
+## Context
+AI client identity is not a blanket right to all data. Purpose and downstream processing differ by recipient.
+
+## Decision recommended
+**Centralise policy in Context Firewall (CONTEXT-FIREWALL.md).** Per-installation, expiring credential; owner chooses purpose label, space, kind/item scope and read/propose operation. Default no grant; only approved, validated normal items eligible; restrict field output and rate/response budget. Filter before ranking/counts and check again before release. Proposals are untrusted and pending. Deny restricted/private, raw excerpts, direct DB, export/delete/approval/admin. Audit minimal allowed/denied events locally; fail closed. Revocation takes effect on subsequent calls, not already delivered data. No external extraction in MVP.
+
+## Alternatives considered
+All-vault token, per-provider shared credential and model-side policy only are unacceptable. Per-call interactive consent increases friction; opt for time-limited user grant plus preview and explicit renewal; more granular approval later.
+
+## Consequences and residual risks
+Grants cannot police what recipient does subsequently; provider may retain text. Short expiry/more friction accepted. Same-user malicious client may circumvent app if host compromised; disclose trusted host assumption.
+
+## Verification and approval evidence
+Test per-agent disjoint scopes, cross-ID/search/count, token expiry/revocation, lock, audit failure, output budgets, blocked sensitive sources and prompt-injected text; owner can inspect actual recipient and grant.
+
+## Decision record
+- Owner: pending
+- Reviewers and date: pending
+- Evidence links: pending
+- Accepted residual risks / conditions: pending
+- Supersedes: earlier MVP assumptions where conflicting, only upon acceptance; no implementation authorised until Gate 0 recorded.
