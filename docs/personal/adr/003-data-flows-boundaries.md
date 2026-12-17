@@ -40,6 +40,8 @@ sequenceDiagram
 
 **Demo client criteria:** two independent local-capable MCP clients required (e.g. Claude Desktop plus one of Windsurf/Devin-class, Cursor, or a minimal SDK reference client). An SDK reference client counts as "independent" only with explicit product-owner acceptance. Record actual client and SDK versions in evidence.
 
+**Context capture (forward — already supported, not yet specified):** the grant operations are `read|propose`, so an agent may hold proposal rights without write rights. A session-summary write-back flow — agent emits an end-of-session summary which lands as a `Proposal` (`assertion_origin: inferred`, `agent_id` recorded, pending/unreviewed) for selective owner approval — is a product workflow on existing primitives, not a new trust boundary, and is deferred to the roadmap (issue #16). Two cautions recorded now: it is also a poisoning vector (a compromised agent could propose misleading context — covered by the pending-unreviewed default and no-share-until-reviewed rule, but owed a threat-register row when specified), and owner review fatigue is the main UX risk; auto-approval of proposals would violate the verification model and is not an acceptable shortcut. A related forward idea — per-session "relearn bundles" where the provider keeps no durable memory and relearns the owner from the vault each session — follows from the same disclosure model and is likewise deferred.
+
 ## Alternatives considered
 Remote Streamable HTTP/OAuth expands access and metadata exposure, defer under ADR-013 until separate threat/DPIA and provider review. Browser-only local vault limits agent integrations. Direct file MCP bypasses policy; reject.
 
