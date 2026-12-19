@@ -18,9 +18,51 @@ flowchart TD
   export --> backup[Owner-chosen encrypted backup destination]
 ```
 The app/service can decrypt while unlocked; no remote vendor access. OS/admin/malware or compromised build may access plaintext; no promise of E2EE or protection on compromised device. Keys remain in owner custody; owner-chosen encrypted recovery is separate. No external extraction or telemetry. Provider disclosure only after owner grant and appropriate review. No raw conversation or unrestricted source access.
+
+## Layered view — who is who
+For readers newer to agent/LLM architectures: the **LLM provider** (e.g. Anthropic, OpenAI) is the model API; the **AI client/agent** (e.g. Claude Desktop, Windsurf, Cursor) is the application the owner chooses to run; the **transport adapter** is a replaceable pipe — it carries requests but grants nothing; the **Context Firewall** is the only authority on what may be disclosed; the **domain service, repository and encrypted vault** hold context under owner-held keys. Everything left of the Firewall is untrusted input.
+
+```mermaid
+flowchart LR
+  subgraph EXT["Outside PCF — not controlled, not trusted"]
+    LLM["LLM provider APIs<br/>(OpenAI · Anthropic · Google · …)<br/>sees only disclosed minimal text"]
+    AG["AI clients / agent layer<br/>Claude Desktop · Windsurf · Cursor ·<br/>future remote clients<br/><i>owner-chosen apps; PCF grants access,<br/>does not own them or their model</i>"]
+  end
+  subgraph EDGE["PCF edge — transport adapters<br/>(replaceable pipes, never authority)"]
+    BR["stdio MCP bridge<br/>v0.1"]
+    RA["remote adapter<br/>future · ADR-013"]
+  end
+  subgraph CORE["PCF core — owner device trust boundary"]
+    FW["Context Firewall<br/>default-deny policy · grants ·<br/>budgets · audit · lock"]
+    DS["Domain service<br/>spaces · items · revisions ·<br/>proposals · lifecycle"]
+    REPO["Typed repository<br/>storage-independent seam<br/>(ADR-010 contract)"]
+    DB[("SQLCipher encrypted vault<br/>items · index · audit · tombstones")]
+    KEYS["Key custody<br/>OS keychain · owner recovery · lock"]
+    FW --> DS --> REPO --> DB
+    KEYS --> DB
+  end
+  AG -->|"requests"| BR
+  AG -.->|"future"| RA
+  BR --> FW
+  RA --> FW
+  AG -->|"owner-approved minimal text"| LLM
+```
+
+## Transition states — v0.1 to target
+Each state is a separately approved capability with its own gate (Gate C), not a promise or a schedule. What must hold at **every** state: owner-held keys, Context Firewall default-deny, open export/exit, and no personal context in immutable history.
+
+```mermaid
+flowchart LR
+  T0["State 0 — v0.1 MVP<br/><b>local only</b><br/>single Mac · encrypted vault ·<br/>stdio bridge · no network"]
+  T1["State 1 — encrypted sync<br/><b>ADR-010–012</b><br/>paired devices replicate opaque<br/>ciphertext; provider sees<br/>metadata only, never keys"]
+  T2["State 2 — remote disclosure<br/><b>ADR-013</b><br/>trusted device or owner node<br/>serves remote agents;<br/>locked/offline → deny"]
+  T3["State 3 — sovereign options<br/><b>ADR-014/015</b><br/>owner-operated nodes · opaque<br/>relay/BYOS · optional Holochain eval"]
+  T0 -->|"Gate C: sync"| T1 -->|"Gate C: remote"| T2 -->|"Gate C: node/distributed"| T3
+```
+
 ## Stack and boundaries
-Supported Node LTS, TypeScript, React, API and core packages. Prefer SQLCipher SQLite binding with encrypted index, WAL/temp verification and OS credential store, subject to spike. No plaintext fallback; if unavailable stop and reopen ADR-002. Full-text search local (FTS if supported inside encrypted DB), else bounded deterministic local keyword search; no vector search or external embedding. Build setup must not require runtime cloud; prefer local native process for OS keychain, Docker only for synthetic CI if viable. No PostgreSQL or OIDC dependency for Personal local mode. Maintain legacy MCP separately, do not expose its tools to this vault.
-Local owner UI: bind loopback only, actual exact allowed Host/Origin, no wildcard CORS; secure one-time setup/owner authentication using established OS/session mechanism, HttpOnly SameSite session, appropriate secure-cookie transport, CSRF, idle lock, explicit lock; no token in URL; test against malicious web origins/DNS rebinding and missing Origin handling. Final methods validated in spike. Local stdio bridge authenticates to API with per-installation high entropy scoped token (hash at rest; OS-protected config/keychain, no CLI or logs); owner vs agent principals separate; local connections do not equate to trust. Remote MCP/OAuth and cloud-only clients deferred. Verify actual client features, no unsupported promises. Design for eventual authenticated remote adapter only through the same policy, per proposed ADR-013 and separate actual implementation/release review.
+Supported Node LTS (≥24), TypeScript, React, API and core packages. SQLCipher-backed SQLite binding verified feasible on macOS by synthetic spike — `@journeyapps/sqlcipher` 6.0.0 (`cipher_version` 4.14.0 community, FTS5 and encrypted WAL verified, wrong-key fail-closed); shortlist, alternative and licence exclusions recorded in [ADR-002](adr/002-encryption-key-management.md). Raw-hex key form; assert `cipher_version` at startup. No plaintext fallback; if unavailable stop and reopen ADR-002. Full-text search local via FTS5 inside the encrypted DB (verified), else bounded deterministic local keyword search; no vector search or external embedding. Build setup must not require runtime cloud; OS credential store via `@napi-rs/keyring` or platform equivalent per [ADR-016](adr/016-runtime-packaging-update.md), Docker only for synthetic CI if viable. No PostgreSQL or OIDC dependency for Personal local mode. Maintain legacy MCP separately, do not expose its tools to this vault.
+Local owner UI: bind loopback only, actual exact allowed Host/Origin, no wildcard CORS; one-time bootstrap per ADR-003 (setup credential in private dir → HttpOnly SameSite session; OS account is the v0.1 trust anchor; locked closes handles and invalidates sessions); appropriate secure-cookie transport, CSRF, idle lock, explicit lock; no token in URL; test against malicious web origins/DNS rebinding and missing Origin handling. Shared-host boundary disclosed; v0.1 single-owner machines only. Packaging/distribution per [ADR-016](adr/016-runtime-packaging-update.md). Final methods validated in spike. Local stdio bridge authenticates to API with per-installation high entropy scoped token (hash at rest; OS-protected config/keychain, no CLI or logs); owner vs agent principals separate; local connections do not equate to trust. Remote MCP/OAuth and cloud-only clients deferred. Verify actual client features, no unsupported promises. Design for eventual authenticated remote adapter only through the same policy, per proposed ADR-013 and separate actual implementation/release review.
 ## Data persistence
 Local private OS directory outside Git. Tables: vault, spaces, context_items, context_revisions, sources, proposals, agents, grants, audit_events, import_jobs, deletion_tombstones; vault-ID scoped foreign keys and parameterised queries. Encrypted whole database and local index, transactions for review/revision/audit. No raw history persistent by default; stage within local memory or encrypted DB with TTL. Data-at-rest encryption and portable export separate. Only allow SQLite temporary files within the encrypted/private trust boundary; prefer memory temp storage, verify configuration and fail on insecure fallback. Encrypted backup disabled until key recovery and deletion replay verified. Deletion ledger separately protected from snapshot; restore quarantined if stale/missing until explicit safe resolution. No restored active grants.
 ## Service contracts (proposed)

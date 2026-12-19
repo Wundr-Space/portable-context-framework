@@ -1,6 +1,6 @@
 # UX specification — control before convenience
 Responsive accessible local web app, WCAG 2.2 AA target. No chat interface or required Wundr sign-in. Use human language with accurate explanations of limits.
-1. Setup: state local location, custody, trusted-device limits, lock, recovery choice and no escrow; show recovery drill status; do not import actual data before Gate R. Explicit key-loss warning, no key copying into support logs.
+1. Setup: state local location, custody, trusted-device limits, lock, recovery choice and no escrow; show recovery drill status; do not import actual data before Gate R. Explicit key-loss warning, no key copying into support logs. State the single-owner OS account / trusted-device assumption and that multi-user machines are unsupported in the pilot.
 2. Home: vault locked/unlocked, private spaces, pending review, search, agents; no content when locked; lock action available. Clear offline status.
 3. Space/detail: private by default; show kind, origin vs verification, sensitivity, minimal provenance, observed/review/expiry and revision; edit, resolve conflict, restrict, archive or delete with confirmation. Review-due/disputed state.
 4. Import wizard: select local conversations.json or PCF archive/JSON (50MB); explain raw data remains local; preview and select specific excerpts, redact third-party content; validate and show errors; no external extraction, provider disclosure or automatic memory publication. Restored/imported content private pending owner review.

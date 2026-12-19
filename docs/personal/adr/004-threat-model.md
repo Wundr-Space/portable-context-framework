@@ -18,11 +18,11 @@ Checklist-only design omits attack paths; penetration test after implementation 
 Needs time and reviewer independence. Some endpoint/provider risks cannot be eliminated, so explicitly limit supported use; no assertion of zero risk.
 
 ## Verification and approval evidence
-Map assets, entry points, adversaries and mitigations to test IDs; run policy matrix, canary tests, supply-chain and import attacks, logs check, document residual risk and treatment; no unmitigated high risks to actual processing.
+Map assets, entry points, adversaries and mitigations to test IDs; run policy matrix, canary tests, supply-chain and import attacks, logs check, document residual risk and treatment; no unmitigated high risks to actual processing. Register must include: build/update channel trust (ADR-016 — no auto-update, signed tags, SBOM, lockfile verification), non-owner OS users reaching the loopback service on shared hosts, owner misclassification of sensitive content, and named out-of-scope exclusions (OS-level screen capture/sharing).
 
 ## Decision record
-- Owner: pending
-- Reviewers and date: pending
+- Owner: Approved — @marvinfray, product owner, 18 December 2026
+- Reviewers and date: pending — named engineering/security/privacy reviewers required before status flips to Accepted (ADR-009)
 - Evidence links: pending
 - Accepted residual risks / conditions: pending
 - Supersedes: earlier MVP assumptions where conflicting, only upon acceptance; no implementation authorised until Gate 0 recorded.
